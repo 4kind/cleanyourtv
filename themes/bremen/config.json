@@ -1,0 +1,18 @@
+{
+  "background_color": "#000000",
+  "wallpaper": true,
+  "wallpaper_rotation_minutes": 60,
+  "wallpaper_order": "sequential",
+  "wallpaper_dim": 35,
+  "wallpaper_captions": true,
+  "wallpaper_moods": {
+    "morning": ["spring.jpg", "summer.jpg"],
+    "evening": ["autumn.jpg"],
+    "night": ["winter.jpg"]
+  },
+  "columns": 5,
+  "dock_title": true,
+  "ambient_glow": false,
+  "app_glow": false,
+  "icon_only_buttons": false
+}

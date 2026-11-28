@@ -1,0 +1,4 @@
+autumn.jpg	Bürgerpark Bremen im Herbst
+spring.jpg	Knoops Park im Frühling
+summer.jpg	Miet-Ruderboote im Bürgerpark
+winter.jpg	Weihnachtsmarkt vor dem Bremer Hbf
