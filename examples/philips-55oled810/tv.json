@@ -1,0 +1,6 @@
+{
+  "tv": "Philips 55OLED810/12 (TPV, PH1M_WW_9972, MediaTek), Germany",
+  "os": "Google TV 14",
+  "brand": "Philips",
+  "notes": "TP Vision candeebug/gel analytics, Samba TV ACR and Google ad/feedback services off; Control4, Matter, Calman, IP control, Alexa and the voice assistant (katniss) off; setupwraith + launcherx off for the custom launcher (no saved Wi-Fi owned by setupwraith; phone casting stops without it); gear key needs HomeKeyService with scancode 141, which costs the volume key repeat on this board (owner accepted); dock Jellyfin/ARD/ZDF/arte/SmartTubeNext, Netflix/Prime/HD+/NFT/Play-Fi/Simple Setup/Vewd hidden via hidden_apps; SmartTubeNext, TV Bro and App Manager sideloaded; reboot-checked, no drift, boots to the new Home"
+}

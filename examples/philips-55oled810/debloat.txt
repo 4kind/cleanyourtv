@@ -1,0 +1,62 @@
+# Philips 55OLED810/12 (55" 4K OLED with Ambilight, 2023 model), Germany
+# Google TV 14 (API 34), firmware UKN2.241117.001 build 3000669, security patch 2026-07-05, board PH1M_WW_9972
+# ro.product.model=Philips Google TV TA5  ro.product.device=PH1M_WW_9972  ro.product.manufacturer=TPV
+# Same board and build line as examples/philips-55oled820 and examples/philips-77oled810.
+# Wired Ethernet, nothing on USB. Applied 2026-11-27 in small batches with tools/disable.sh,
+# a screenshot after each, then the launcher from launcher/; rebooted, no drift, boots to the new Home.
+#
+# Apply:   TV_HOST=<tv ip> tools/disable.sh examples/philips-55oled810/debloat.txt
+# Undo:    TV_HOST=<tv ip> tools/restore.sh examples/philips-55oled810/debloat.txt com.google.android.apps.tv.launcherx
+# Launcher: TV_HOST=<tv ip> STOCK_LAUNCHER=com.google.android.apps.tv.launcherx HOME_KEY_SERVICE=1 launcher/build-and-install.sh
+# Everything is DISABLED, not uninstalled. Comment out any line you want to keep.
+#
+# Stock launcher: com.google.android.apps.tv.launcherx. Home claimants: launcherx (priority 2),
+# setupwraith .RecoveryActivity (1), tv.settings FallbackHome (-1000). dumpsys wifi had no cname=
+# (no saved Wi-Fi owned by setupwraith), so disabling it was safe here; phone casting stops without it.
+# Live TV app: org.droidtv.playtv (set as live_tv_package in the launcher config).
+# The remote's gear (Settings) button needs HomeKeyService with settings_key_scancodes=141; on this
+# board that costs the volume key repeat (one step per press) - owner accepted the tradeoff.
+#
+# KEPT ON PURPOSE, owner's choice: firmware updates (org.droidtv.upgradeapp, com.mediatek.tv.systemupdater),
+# DLNA/Miracast (org.droidtv.dlna), Live TV (org.droidtv.playtv), JointSpace (org.droidtv.xtv),
+# the Ambilight/Hue stack, remote-key and HDMI/tuner input services (com.mediatek.*tvinput*,
+# org.droidtv.hdmiservice), HbbTV (com.vewd.core.browser), Bluetooth remote pairing, Play Store/Services.
+# Preloaded streaming apps (Netflix, Prime Video, YouTube Music, Play Games, HD+, M7, Play-Fi) left enabled.
+# org.droidtv.sam and mediatek.factorymenu.ui are factory/service menus and were never opened.
+
+# --- Batch 1: vendor and Google telemetry ---
+org.droidtv.candeebug                     # "DAC" analytics uploader
+org.droidtv.gel                           # metrics collector in candeebug's process
+org.droidtv.tv.frameworklogger            # reboot reasons and firmware-install records to the EPG logger
+tv.samba.ssm                              # Samba TV ACR: identifies what is on screen, for ad targeting
+com.google.android.feedback               # Market Feedback Agent
+com.android.tv.feedbackconsent            # feedback consent collector
+org.droidtv.customautologservice          # autolog uploader
+
+# --- Batch 2: ad APIs and personalisation ---
+com.android.adservices.api                # Privacy Sandbox ad APIs
+com.android.ondevicepersonalization.services   # on-device ad personalisation
+com.android.federatedcompute.services     # federated learning for personalisation
+com.google.android.partnersetup           # partner referrer / attribution
+com.google.android.syncadapters.calendar  # daily calendar sync; no calendar app installed
+com.google.android.apps.tv.dreamx         # Google ambient screensaver and Home panel
+
+# --- Batch 3: unused integrations and the voice layer (owner did not tick these) ---
+org.droidtv.control4app                   # Control4 smart-home integration, four packages
+org.droidtv.control4adapterservice
+org.droidtv.control4sddp
+org.droidtv.control4UcService
+org.droidtv.matter                        # Philips Matter bridge
+org.droidtv.calmancalibrator              # Calman professional calibration service
+org.droidtv.ipcontrol                     # LAN control for volume/Ambilight (NOT JointSpace)
+org.droidtv.amazonalexa                   # Alexa bridge
+com.google.android.katniss                # Google Assistant / voice search; the remote's mic key
+                                          # now does nothing (owner's choice)
+
+# --- Batch 4: Home handover (only after the new launcher is confirmed Home) ---
+com.google.android.apps.tv.launcherx      # stock launcher; disabled by build-and-install.sh
+org.droidtv.oemtabprovider                # "Philips" promo tab inside the stock Home screen
+com.spocky.projengmenu                    # Projectivy launcher, owner asked to disable it
+
+# --- Batch 5: remaining HOME claimants, so the new launcher keeps Home on Google TV ---
+com.google.android.tungsten.setupwraith   # setupwraith's RecoveryActivity takes Home otherwise; dumpsys wifi showed no cname= (no saved Wi-Fi owned), safe here; phone casting stops without it
